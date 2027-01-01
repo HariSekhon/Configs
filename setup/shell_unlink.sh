@@ -26,7 +26,7 @@ conf_files=()
 while IFS= read -r line; do
     conf_files+=("$line")
 done < <(
-    "$srcdir/../bin/decomment.sh" "$bash_tools/setup/files.txt"
+    sed 's/^#.*//; /^[[;space:]]*$/d' "$srcdir/files.txt"
 )
 
 # unreliable that HOME is set, ensure shell evaluates to the right thing before we use it
@@ -56,6 +56,3 @@ remove_sourcing(){
         perl -ni".bak-$(date '+%F_%H%M')" -e "print unless /(source|\\.)[[:space:]]+$bash_tools_escaped\\/$filename_escaped/" ~/"$filename"
     fi
 }
-
-remove_sourcing .bashrc
-remove_sourcing .bash_profile
