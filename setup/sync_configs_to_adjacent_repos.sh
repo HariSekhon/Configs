@@ -18,7 +18,7 @@ set -euo pipefail
 srcdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # shellcheck disable=SC1090,SC1091
-. "$srcdir/lib/utils.sh"
+. "$srcdir/../../bash-tools/lib/utils.sh"
 
 # shellcheck disable=SC2034,SC2154
 usage_description="
@@ -68,13 +68,14 @@ while read -r repo dir; do
         fi
         if [ -f "$filename" ]; then
             perl -pe "s/HariSekhon\/Configs/HariSekhon\/$repo/i" "$filename" > "$tmpfile"
+            perl -pi -e "s/\"Configs\"/\"$repo\"/i" "$tmpfile"
             tmpfile_checksum="$(cksum "$tmpfile" | awk '{print $1}')"
             target_checksum="$(cksum "$target" | awk '{print $1}')"
             if [ "$tmpfile_checksum" = "$target_checksum" ]; then
                 log "Skipping Config Sync for file due to same checksum: $filename"
                 continue
             fi
-            if ! QUIET=1 "$srcdir/../bin/diff_line_threshold.sh" "$filename" "$target"; then
+            if ! QUIET=1 "$srcdir/../../bash-tools/bin/diff_line_threshold.sh" "$filename" "$target"; then
                 timestamp "Skipping Config Sync for file due to large diff: $filename"
                 continue
             fi
