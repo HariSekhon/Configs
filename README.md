@@ -53,6 +53,8 @@ TODO: update Codacy grade link below - it's a hash so cannot be predicted to rep
 
 ## Configs
 
+Split off from [HariSekhon/DevOps-Bash-tools](https://github.com/HariSekhon/DevOps-Bash-tools).
+
 Config files for various common open source software I use on
 [Linux](https://github.com/HariSekhon/Knowledge-Base/blob/main/linux.md) and
 [Mac](https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md).
