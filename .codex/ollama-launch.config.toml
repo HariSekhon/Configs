@@ -17,7 +17,7 @@
 #       O p e n A I   C o d e x   O l l a m a   L a u n c h   C o n f i g
 # ============================================================================ #
 
-model = "gemma4:31b-mlx"
+model = "qwen4:35b-a3b-dflash2-nvfp4"
 model_provider = "ollama-launch"
 model_catalog_json = "/Users/hari/.codex/model.json"
 
