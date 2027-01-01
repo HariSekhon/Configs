@@ -107,8 +107,9 @@ symlink(){
 
     # if we link .vimrc then run the vundle install and get plugins to prevent vim errors every startup
     if [ "$path" = .vimrc ]; then
-        if [ -x "$configdir/../bash-tools/install/install_vundle.sh" ]; then
-            "$configdir/../install/install_vundle.sh" || :
+        install_vundle="$configdir/../bash-tools/install/install_vundle.sh"
+        if [ -x "$install_vundle" ]; then
+            "$install_vundle" || :
         fi
     fi
 }
