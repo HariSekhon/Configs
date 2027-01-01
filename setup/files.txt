@@ -76,5 +76,4 @@
 #.wakatime.cfg  # copied because Wakatime IntelliJ plugin doesn't accept env var and insists on writing to this file and don't want to accidentally commit it
 .Xdefaults
 .Xmodmap
-gcp/.customize_environment
 scalastyle_config.xml
