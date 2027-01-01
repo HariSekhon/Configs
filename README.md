@@ -50,8 +50,6 @@
 
 ## Configs
 
-Split off from [HariSekhon/DevOps-Bash-tools](https://github.com/HariSekhon/DevOps-Bash-tools).
-
 Config files for various common open source software I use on
 [Linux](https://github.com/HariSekhon/Knowledge-Base/blob/main/linux.md) and
 [Mac](https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md).
@@ -65,6 +63,10 @@ make link
 Files and directories to symlink are defined in:
 
 [setup/files.txt](setup/files.txt)
+
+AI Agent configs have been moved to:
+
+[![AI](https://github-readme-stats-fast.vercel.app/api/pin/?username=HariSekhon&repo=AI&theme=ambient_gradient&description_lines_count=3)](https://github.com/HariSekhon/AI)
 
 ## More Core Repos
 
