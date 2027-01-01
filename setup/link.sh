@@ -71,21 +71,6 @@ fix_link(){
     return 1
 }
 
-#find_file(){
-#    local filename="$1"
-#    if [ -e "$filename" ]; then
-#        echo "$filename"
-#    else
-#        root_filename="$configdir/$filename"
-#        if [ -e "$root_filename" ]; then
-#            echo "$root_filename"
-#        else
-#            echo "ERROR: cannot find source for $filename" >&2
-#            exit 1
-#        fi
-#    fi
-#}
-
 link_config(){
     local dest_rel="$1"
     local source_rel="${2:-$1}"
