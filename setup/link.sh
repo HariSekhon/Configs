@@ -14,7 +14,11 @@
 #  https://www.linkedin.com/in/HariSekhon
 #
 
-# Checks if .bashrc and .bash_profile are sourced, otherwise injects source lines in to the $HOME directory equivalents
+# ============================================================================ #
+#                             C o n f i g   L i n k
+# ============================================================================ #
+
+# Links config files list in setup/files.txt to $HOME
 
 set -euo pipefail
 [ -n "${DEBUG:-}" ] && set -x
