@@ -61,11 +61,13 @@ fix_link(){
     if [ -L "$path" ]; then
         current="$(readlink "$path")"
         canonical_current="$(readlink -f "$path" 2>/dev/null || :)"
-        if [ "$canonical_current" != "$target" ]; then
-            echo "WARNING: Replacing symlink with noncanonical target: $path -> $current"
-            rm -f -- "$path"
+        if [ "$canonical_current" = "$target" ]; then
+            return 0
         fi
+        echo "WARNING: Replacing symlink with noncanonical target: $path -> $current"
+        rm -f -- "$path"
     fi
+    return 1
 }
 
 #find_file(){
@@ -105,7 +107,10 @@ link_config(){
     destdir="$(dirname "$destpath")"
     mkdir -p "$destdir"
     sourcepath="$(readlink -f "$sourcepath")"
-    fix_link "$destpath" "$sourcepath"
+    if fix_link "$destpath" "$sourcepath"; then
+        echo "Symlink already correct: $destpath -> $sourcepath"
+        return 0
+    fi
     # want opt expansion
     # shellcheck disable=SC2086
     ln -sv $opts -- "$sourcepath" "$destpath" || :
