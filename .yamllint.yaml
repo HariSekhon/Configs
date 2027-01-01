@@ -19,7 +19,7 @@
 
 # Master config:
 #
-#   https://github.com/HariSekhon/Configs/blob/master/.config/yamllint/config
+#   https://github.com/HariSekhon/Configs/blob/main/.config/yamllint/config
 
 ---
 extends: default
