@@ -51,13 +51,14 @@ fi
 fix_link(){
     local path="$1"
     local target="$2"
+    local current
+    local canonical_current
 
     if [ -L "$path" ]; then
-        local current
         current="$(readlink "$path")"
-
-        if [ ! -e "$path" ] || [ "$current" != "$target" ]; then
-            echo "WARNING: Removing stale symlink: $path"
+        canonical_current="$(readlink -f "$path" 2>/dev/null || :)"
+        if [ "$canonical_current" != "$target" ]; then
+            echo "WARNING: Replacing symlink with noncanonical target: $path -> $current"
             rm -f -- "$path"
         fi
     fi
@@ -106,7 +107,9 @@ symlink(){
 
     # if we link .vimrc then run the vundle install and get plugins to prevent vim errors every startup
     if [ "$path" = .vimrc ]; then
-        "$configdir/../install/install_vundle.sh" || :
+        if [ -x "$configdir/../bash-tools/install/install_vundle.sh" ]; then
+            "$configdir/../install/install_vundle.sh" || :
+        fi
     fi
 }
 
