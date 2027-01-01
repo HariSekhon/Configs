@@ -66,7 +66,7 @@ fix_link(){
 
     if [ -L "$path" ]; then
         local current
-        current="$(readlink "$path")"
+        current="$(readlink -f "$path")"
 
         if [ ! -e "$path" ] || [ "$current" != "$target" ]; then
             echo "WARNING: Removing stale symlink: $path"
