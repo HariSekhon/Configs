@@ -9,9 +9,7 @@
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/HariSekhon/Configs?logo=github)](https://github.com/HariSekhon/Configs/commits/master)
 ![Page Last Updated](https://img.shields.io/github/last-commit/HariSekhon/Configs?path=README.md&label=Page%20Last%20Updated&color=green)
 
-TODO: update Codacy grade link below - it's a hash so cannot be predicted to replace via `./customize.sh`
-
-[![Codacy](https://app.codacy.com/project/badge/Grade/abce2438224948fd93d462cd6aba3aaf)](https://www.codacy.com/gh/HariSekhon/Configs/dashboard)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/0daae5d511284667b18eab9ab125c7e5)](https://app.codacy.com/gh/HariSekhon/Configs/dashboard)
 [![CodeFactor](https://www.codefactor.io/repository/github/harisekhon/Configs/badge)](https://www.codefactor.io/repository/github/harisekhon/Configs)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=HariSekhon_Configs&metric=alert_status)](https://sonarcloud.io/dashboard?id=HariSekhon_Configs)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=HariSekhon_Configs&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=HariSekhon_Configs)
