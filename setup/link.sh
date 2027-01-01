@@ -121,13 +121,13 @@ link_config(){
 for filename in "${conf_files[@]}"; do
     if [[ "$filename" =~ \* ]]; then
         for expanded_filename in "$configdir"/$filename; do
-           if [[ "$expanded_filename" =~ \* ]]; then
-               echo "ERROR: failed to expand glob: $configdir/$filename"
-               exit 1
-           fi
-           # shellcheck disable=SC2295
-           expanded_filename="${expanded_filename#$configdir/}"
-           link_config "$expanded_filename"
+            if [[ "$expanded_filename" =~ \* ]]; then
+                echo "ERROR: failed to expand glob: $configdir/$filename" >&2
+                exit 1
+            fi
+            # shellcheck disable=SC2295
+            expanded_filename="${expanded_filename#$configdir/}"
+            link_config "$expanded_filename"
         done
     else
         link_config "$filename"
@@ -137,6 +137,6 @@ done
 link_config .gitignore_global .gitignore
 
 # drop my personal Git username and email local file in this repo into home dir
-if [[ "${USER:-}" =~ ^hari$|harisekhon|hsekhon ]]; then
+if [[ "${USER:-}" =~ ^(hari|harisekhon|hsekhon)$ ]]; then
     link_config .gitconfig.local
 fi
