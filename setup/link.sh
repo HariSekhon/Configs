@@ -39,6 +39,7 @@ if grep -q Darwin <(uname -s); then
     readlink(){
         command greadlink "$@"
     }
+    export -f readlink
 fi
 
 configdir="$(readlink -f "$srcdir/..")"
@@ -84,13 +85,6 @@ fix_link(){
 #        fi
 #    fi
 #}
-
-if grep -q Darwin <(uname -s); then
-    readlink(){
-        command greadlink "$@"
-    }
-    export -f readlink
-fi
 
 link_config(){
     local dest_rel="$1"
