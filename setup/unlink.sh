@@ -47,9 +47,10 @@ canonicalize(){
 }
 
 unlink_config(){
-    local path="$1"
-    local sourcepath="$configdir/$path"
-    local destpath="$HOME/$path"
+    local dest_rel="$1"
+    local source_rel="${2:-$1}"
+    local sourcepath="$configdir/$source_rel"
+    local destpath="$HOME/$dest_rel"
     local linktarget
     local resolvedtarget
     local canonical_source
@@ -86,5 +87,5 @@ for filename in "${conf_files[@]}"; do
     fi
 done
 
-unlink_config .gitignore_global
+unlink_config .gitignore_global .gitignore
 unlink_config .gitconfig.local
