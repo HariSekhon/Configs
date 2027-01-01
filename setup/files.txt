@@ -32,36 +32,20 @@
 .athenacli/athenaclirc
 #.aws/config
 .aws/shell/awsshellrc
-.aider.conf.yml
-.cline/data/settings/cli-notices.json
-.cline/data/settings/global-settings.json
-#.cline/data/settings/providers.json  # cannot commit in case it has API credentials
 .Codefresh/cli-config/config.yaml
-.codex/config.toml
-.codex/ollama-launch.config.toml
 .config/flake8
 .config/htop/htoprc
 .config/pycodestyle
 .config/terminalizer/config.yml
 .config/yamllint/config
-.copilot/settings.json
 .gemrc
 .grype.yaml
-.qwen/settings.json
 #.hammerspoon  # moved to its own repo
-.hermes/config.yaml
 .inputrc
 .luacheckrc
 .my.cnf
-.ollama/launch/dsh
-#.ollama/launch/dsh/ollama.cordis.yml
-#.ollama/launch/dsh/settings.yaml
-.omp/agent/config.yml
-.omp/agent/models.yml
 .perlcriticrc
 .perlcritic_forbidden_modules
-.pi/agent/models.json
-.pi/agent/settings.json
 .psqlrc
 .rabbitmqadmin.conf
 .sawsrc
