@@ -11,6 +11,8 @@
 #  https://www.linkedin.com/in/HariSekhon
 #
 
+# Spliced off from HariSekhon/DevOps-Bash-tools
+
 REPO := HariSekhon/Configs
 
 CODE_FILES := $(shell git ls-files | grep -E -e '\.sh$$' -e '\.py$$' | sort)
