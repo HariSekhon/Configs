@@ -51,19 +51,21 @@ TODO: update Codacy grade link below - it's a hash so cannot be predicted to rep
 [![SonarCloud](https://github.com/HariSekhon/Configs/actions/workflows/sonarcloud.yaml/badge.svg)](https://github.com/HariSekhon/Configs/actions/workflows/sonarcloud.yaml)
 [![Trivy](https://github.com/HariSekhon/Configs/actions/workflows/trivy.yaml/badge.svg)](https://github.com/HariSekhon/Configs/actions/workflows/trivy.yaml)
 
-## PUT CONTENT HERE
+## Configs
 
-### Customize Repo in 1 Command
+Config files for various common open source software I use on
+[Linux](https://github.com/HariSekhon/Knowledge-Base/blob/main/linux.md) and
+[Mac](https://github.com/HariSekhon/Knowledge-Base/blob/main/mac.md).
 
-Run this script to replace the repo name and workflow URL references across the configurations for CI/CD and
-other variety of files in this repo:
+I symlink these to my home directory using this command at the root of this repo:
 
 ```shell
-git submodule update --init
-./customize.sh <new_repo_name>
+make link
 ```
 
-Then delete the script and edit this README.
+Files and directories to symlink are defined in:
+
+[setup/files.txt](setup/files.txt)
 
 **Ensure to update Codacy Grade link manually after adding this repo to Codacy since the link is a hash and therefore cannot be predicted for replacement by `./customize.sh`**
 
