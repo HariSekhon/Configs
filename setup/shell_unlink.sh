@@ -14,7 +14,11 @@
 #  https://www.linkedin.com/in/HariSekhon
 #
 
-# Checks if .bashrc and .bash_profile are sourced, otherwise injects source lines in to the $HOME directory equivalents
+# ============================================================================ #
+#                           C o n f i g   U n l i n k
+# ============================================================================ #
+
+# Unlinks config symlinks in $HOME - the inverse of link.sh
 
 set -euo pipefail
 [ -n "${DEBUG:-}" ] && set -x
@@ -27,18 +31,60 @@ done < <(
     sed 's/^#.*//; /^[[:space:]]*$/d' "$srcdir/files.txt"
 )
 
-# unreliable that HOME is set, ensure shell evaluates to the right thing before we use it
-[ -n "${HOME:-}" ] || HOME=~
+if grep -q Darwin <(uname -s); then
+    readlink(){
+        command greadlink "$@"
+    }
+fi
 
-echo "removing symlinks to dot files in \$HOME directory: $HOME"
+HOME="${HOME:-$(cd && pwd)}"
+configdir="$(readlink -f "$srcdir/..")"
+
+# resolve both live and dangling symlinks. -m canonicalizes missing path
+# components too, which lets us safely remove links to deleted repo files.
+canonicalize(){
+    readlink -m "$1"
+}
+
+unlink_config(){
+    local path="$1"
+    local sourcepath="$configdir/$path"
+    local destpath="$HOME/$path"
+    local linktarget
+    local resolvedtarget
+    local canonical_source
+
+    [ -L "$destpath" ] || return 0
+
+    linktarget="$(readlink "$destpath")"
+    if [[ "$linktarget" = /* ]]; then
+        resolvedtarget="$linktarget"
+    else
+        resolvedtarget="$(dirname "$destpath")/$linktarget"
+    fi
+
+    canonical_source="$(canonicalize "$sourcepath")"
+    resolvedtarget="$(canonicalize "$resolvedtarget")"
+    if [ "$resolvedtarget" = "$canonical_source" ]; then
+        rm -fv -- "$destpath"
+    else
+        echo "Keeping unrelated symlink: $destpath -> $linktarget"
+    fi
+}
+
+echo "Removing symlinks to dot files in HOME directory: $HOME"
 echo
 
-for filename in "${conf_files[@]}" .gitignore_global; do
-    filename="${filename#configs}"
-    filename="${filename#/}"
-    if [ -L ~/"$filename" ]; then
-        rm -fv -- ~/"$filename" || :
+for filename in "${conf_files[@]}"; do
+    if [[ "$filename" = *\** ]]; then
+        for expanded_filename in "$configdir"/$filename; do
+            [[ "$expanded_filename" = *\** ]] && continue
+            unlink_config "${expanded_filename#"$configdir"/}"
+        done
+    else
+        unlink_config "$filename"
     fi
 done
 
-echo
+unlink_config .gitignore_global
+unlink_config .gitconfig.local
