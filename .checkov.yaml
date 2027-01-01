@@ -4,7 +4,7 @@
 #
 #  vim:ts=2:sts=2:sw=2:et
 #
-#  https://github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/Configs
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
@@ -43,6 +43,6 @@ framework:
 no-guide: true
 output: cli
 quiet: true
-repo-id: HariSekhon/DevOps-Bash-tools  # what to report to Bridgecrew Cloud - without this gets annoying duplicate repos such as 'harisekhon_cli_repo/bash-tools'
+repo-id: HariSekhon/Configs  # what to report to Bridgecrew Cloud - without this gets annoying duplicate repos such as 'harisekhon_cli_repo/bash-tools'
 skip-suppressions: true
 soft-fail: true
