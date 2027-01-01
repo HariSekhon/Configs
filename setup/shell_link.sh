@@ -102,7 +102,6 @@ symlink(){
     if [[ "$path" =~ / ]]; then
         filename="${path##*/}"
         srcdir="${path%/*}"
-        destdir="${srcdir#configs}"
         destdir="${destdir##/}"
         destdir="${destdir%%/}"
         sourcepath="$bash_tools${srcdir+/$srcdir}/$filename"  # if dirname, insert /dirname in middle
