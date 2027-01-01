@@ -118,21 +118,21 @@ link_config(){
     fi
 }
 
- for filename in "${conf_files[@]}"; do
-     if [[ "$filename" =~ \* ]]; then
-         for expanded_filename in "$configdir"/$filename; do
-            if [[ "$expanded_filename" =~ \* ]]; then
-                echo "ERROR: failed to expand glob: $configdir/$filename"
-                exit 1
-            fi
-            # shellcheck disable=SC2295
-            expanded_filename="${expanded_filename#$configdir/}"
-            link_config "$expanded_filename"
-         done
-     else
-         link_config "$filename"
-     fi
- done
+for filename in "${conf_files[@]}"; do
+    if [[ "$filename" =~ \* ]]; then
+        for expanded_filename in "$configdir"/$filename; do
+           if [[ "$expanded_filename" =~ \* ]]; then
+               echo "ERROR: failed to expand glob: $configdir/$filename"
+               exit 1
+           fi
+           # shellcheck disable=SC2295
+           expanded_filename="${expanded_filename#$configdir/}"
+           link_config "$expanded_filename"
+        done
+    else
+        link_config "$filename"
+    fi
+done
 
 link_config .gitignore_global .gitignore
 
