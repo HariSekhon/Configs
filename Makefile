@@ -19,8 +19,8 @@ CODE_FILES := $(shell git ls-files | grep -E -e '\.sh$$' -e '\.py$$' | sort)
 
 .PHONY: link
 link:
-	@setup/shell_link.sh
+	@setup/link.sh
 
 .PHONY: unlink
 unlink:
-	@setup/shell_unlink.sh
+	@setup/unlink.sh
