@@ -90,10 +90,11 @@ if grep -q Darwin <(uname -s); then
     export -f readlink
 fi
 
-symlink(){
-    local path="$1"
-    local sourcepath="$configdir/$path"
-    local destpath="$HOME/$path"
+link_config(){
+    local dest_rel="$1"
+    local source_rel="${2:-$1}"
+    local sourcepath="$configdir/$source_rel"
+    local destpath="$HOME/$dest_rel"
     local destdir
 
     if [ ! -e "$sourcepath" ]; then
@@ -110,7 +111,7 @@ symlink(){
     ln -sv $opts -- "$sourcepath" "$destpath" || :
 
     # if we link .vimrc then run the vundle install and get plugins to prevent vim errors every startup
-    if [ "$path" = .vimrc ]; then
+    if [ "$dest_rel" = .vimrc ]; then
         install_vundle="$configdir/../bash-tools/install/install_vundle.sh"
         if [ -x "$install_vundle" ]; then
             "$install_vundle" || :
@@ -127,20 +128,16 @@ symlink(){
             fi
             # shellcheck disable=SC2295
             expanded_filename="${expanded_filename#$configdir/}"
-            symlink "$expanded_filename"
+            link_config "$expanded_filename"
          done
      else
-         symlink "$filename"
+         link_config "$filename"
      fi
  done
 
-fix_link "$HOME/.gitignore_global" "$configdir/.gitignore"
-# want opt expansion
-# shellcheck disable=SC2086
-ln -sv $opts -- "$configdir/.gitignore" "$HOME/.gitignore_global" || :
+link_config .gitignore_global .gitignore
 
 # drop my personal Git username and email local file in this repo into home dir
 if [[ "${USER:-}" =~ ^hari$|harisekhon|hsekhon ]]; then
-    fix_link "$HOME/.gitconfig.local" "$configdir/.gitconfig.local"
-    ln -sv -- "$configdir/.gitconfig.local" "$HOME/" || :
+    link_config .gitconfig.local
 fi
