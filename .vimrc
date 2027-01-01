@@ -3,7 +3,7 @@
 "  Author: Hari Sekhon
 "  Date: 2006-07-01 22:52:16 +0100 (Sat, 01 Jul 2006)
 "
-"  https://github.com/HariSekhon/DevOps-Bash-tools
+"  https://github.com/HariSekhon/Configs
 "
 "  License: see accompanying Hari Sekhon LICENSE file
 "

@@ -3,7 +3,7 @@
 #  Author: Hari Sekhon
 #  Date: 2020-03-21 11:14:07 +0000 (Sat, 21 Mar 2020)
 #
-#  https://github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/Configs
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
@@ -30,7 +30,7 @@ pipelines:
     display_order: -1
     materials:
       git:
-        git: https://github.com/HariSekhon/DevOps-Bash-tools
+        git: https://github.com/HariSekhon/Configs
         shallow_clone: false
         auto_update: true
         branch: master

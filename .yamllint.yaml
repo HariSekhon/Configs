@@ -4,7 +4,7 @@
 #
 #  vim:ts=2:sts=2:sw=2:et
 #
-#  https://github.com/HariSekhon/DevOps-Bash-tools
+#  https://github.com/HariSekhon/Configs
 #
 #  License: see accompanying Hari Sekhon LICENSE file
 #
@@ -19,7 +19,7 @@
 
 # Master config:
 #
-#   https://github.com/HariSekhon/DevOps-Bash-tools/blob/master/.config/yamllint/config
+#   https://github.com/HariSekhon/Configs/blob/master/.config/yamllint/config
 
 ---
 extends: default

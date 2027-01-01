@@ -19,8 +19,8 @@ TODO: update Codacy grade link below - it's a hash so cannot be predicted to rep
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=HariSekhon_Configs&metric=security_rating)](https://sonarcloud.io/dashboard?id=HariSekhon_Configs)
 
 [![Python](https://img.shields.io/badge/Python-3-blue?logo=python&logoColor=white)](#readme)
-[![Linux](https://img.shields.io/badge/OS-Linux-blue?logo=linux)](https://github.com/HariSekhon/DevOps-Bash-tools#hari-sekhon---devops-bash-tools)
-[![Mac](https://img.shields.io/badge/OS-Mac-blue?logo=apple)](https://github.com/HariSekhon/DevOps-Bash-tools#hari-sekhon---devops-bash-tools)
+[![Linux](https://img.shields.io/badge/OS-Linux-blue?logo=linux)](https://github.com/HariSekhon/Configs#readme)
+[![Mac](https://img.shields.io/badge/OS-Mac-blue?logo=apple)](https://github.com/HariSekhon/Configs#readme)
 
 [![Mac Homebrew](https://img.shields.io/badge/Mac-Homebrew-999999?logo=apple&logoColor=white)](https://brew.sh/)
 [![Alpine](https://img.shields.io/badge/Linux-Alpine-0D597F?logo=alpine%20linux)](https://alpinelinux.org/)
