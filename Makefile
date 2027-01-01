@@ -24,3 +24,7 @@ link:
 .PHONY: unlink
 unlink:
 	@setup/unlink.sh
+
+.PHONY: sync
+sync:
+	@setup/sync_configs_to_adjacent_repos.sh
