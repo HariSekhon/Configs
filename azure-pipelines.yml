@@ -20,7 +20,7 @@
 # https://aka.ms/yaml
 
 trigger:
-  - master
+  - main
 
 variables:
   # ubuntu version
