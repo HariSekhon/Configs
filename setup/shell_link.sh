@@ -39,18 +39,6 @@ if grep -q Darwin <(uname -s); then
     }
 fi
 
-setup_file(){
-    local filename="$1"
-    local filepath
-    filepath="$(readlink -f "$bash_tools/$filename")"
-    if grep -Eq "^[[:space:]]*(source|\\.)[[:space:]]+$filepath" "$HOME/$filename" 2>/dev/null; then
-        echo "$filename already sourced in $HOME/$filename"
-    else
-        echo "injecting into ~/$filename: source $filepath"
-        echo "source $filepath" >> "$HOME/$filename"
-    fi
-}
-
 echo
 echo "Symlinking dot files to \$HOME directory: $HOME"
 echo
@@ -66,7 +54,7 @@ fix_link(){
 
     if [ -L "$path" ]; then
         local current
-        current="$(readlink -f "$path")"
+        current="$(readlink "$path")"
 
         if [ ! -e "$path" ] || [ "$current" != "$target" ]; then
             echo "WARNING: Removing stale symlink: $path"
@@ -102,7 +90,7 @@ symlink(){
     if [[ "$path" =~ / ]]; then
         filename="${path##*/}"
         srcdir="${path%/*}"
-        destdir="${destdir##/}"
+        destdir="${srcdir##/}"
         destdir="${destdir%%/}"
         sourcepath="$bash_tools${srcdir+/$srcdir}/$filename"  # if dirname, insert /dirname in middle
         destpath="$HOME${destdir+/"$destdir"/}"               # if dirname, append /dirname to dest
