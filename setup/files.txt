@@ -32,7 +32,6 @@
 .athenacli/athenaclirc
 #.aws/config
 .aws/shell/awsshellrc
-aws/.aws_customize_environment
 .aider.conf.yml
 .cline/data/settings/cli-notices.json
 .cline/data/settings/global-settings.json
