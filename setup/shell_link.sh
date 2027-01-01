@@ -87,32 +87,26 @@ fi
 
 symlink(){
     local path="$1"
-    if [[ "$path" =~ / ]]; then
-        filename="${path##*/}"
-        configdir="${path%/*}"
-        destdir="${configdir##/}"
-        destdir="${destdir%%/}"
-        sourcepath="$configdir${configdir+/$configdir}/$filename"  # if dirname, insert /dirname in middle
-        destpath="$HOME${destdir+/"$destdir"/}"               # if dirname, append /dirname to dest
-        # remove double slashes to clean the path
-        sourcepath="${sourcepath/\/\//\/}"
-        destpath="${destpath/\/\//\/}"
-        destpath="${destpath%%/}"
-        mkdir -pv "$destpath"
-        sourcepath="$(readlink -f "$sourcepath")"
-        fix_link "$destpath/$filename" "$sourcepath"
-        # want opt expansion
-        # shellcheck disable=SC2086
-        ln -sv $opts -- "$sourcepath" "$destpath" || :
-    else
-        fix_link "$HOME/$filename" "$configdir/$filename"
-        # want opt expansion
-        # shellcheck disable=SC2086
-        ln -sv $opts -- "$configdir/$filename" "$HOME/" || :
-        # if we link .vimrc then run the vundle install and get plugins to prevent vim errors every startup
-        if [ "$filename" = .vimrc ]; then
-            "$configdir/../install/install_vundle.sh" || :
-        fi
+    local sourcepath="$configdir/$path"
+    local destpath="$HOME/$path"
+    local destdir
+
+    if [ ! -e "$sourcepath" ]; then
+        echo "WARNING: Config source does not exist, skipping: $sourcepath" >&2
+        return 0
+    fi
+
+    destdir="$(dirname "$destpath")"
+    mkdir -p "$destdir"
+    sourcepath="$(readlink -f "$sourcepath")"
+    fix_link "$destpath" "$sourcepath"
+    # want opt expansion
+    # shellcheck disable=SC2086
+    ln -sv $opts -- "$sourcepath" "$destpath" || :
+
+    # if we link .vimrc then run the vundle install and get plugins to prevent vim errors every startup
+    if [ "$path" = .vimrc ]; then
+        "$configdir/../install/install_vundle.sh" || :
     fi
 }
 
