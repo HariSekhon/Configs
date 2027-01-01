@@ -77,9 +77,12 @@ echo "Removing symlinks to dot files in HOME directory: $HOME"
 echo
 
 for filename in "${conf_files[@]}"; do
-    if [[ "$filename" = *\** ]]; then
+    if [[ "$filename" =~ \* ]]; then
         for expanded_filename in "$configdir"/$filename; do
-            [[ "$expanded_filename" = *\** ]] && continue
+            if [[ "$expanded_filename" =~ \* ]]; then
+                echo "WARNING: failed to expand glob: $configdir/$filename" >&2
+                continue
+            fi
             unlink_config "${expanded_filename#"$configdir"/}"
         done
     else
